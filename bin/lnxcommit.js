@@ -101,7 +101,8 @@ program
   .description('Analiza los cambios del repositorio git en el directorio actual y muestra la descripción en consola')
   .option('--path <ruta>', 'Ruta del repositorio git (por defecto: directorio actual)')
   .action(async (opts) => {
-    const cwd = opts.path ? path.resolve(opts.path) : process.cwd();
+    // process.env.PWD is the shell's real working directory (avoids npm install dir resolution issues)
+    const cwd = opts.path ? path.resolve(opts.path) : (process.env.PWD || process.cwd());
 
     console.log(`🔍  Analizando cambios en: ${cwd}\n`);
 
@@ -122,7 +123,7 @@ program
   .option('--path <ruta>', 'Ruta del repositorio git (por defecto: directorio actual)')
   .option('--output <archivo>', 'Nombre del archivo de salida (por defecto: commit-description.txt)')
   .action(async (opts) => {
-    const cwd = opts.path ? path.resolve(opts.path) : process.cwd();
+    const cwd = opts.path ? path.resolve(opts.path) : (process.env.PWD || process.cwd());
     const outputFile = opts.output
       ? path.resolve(opts.output)
       : path.join(cwd, 'commit-description.txt');
